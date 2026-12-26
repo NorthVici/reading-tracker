@@ -8,7 +8,7 @@
 // caches opportunistically as things are actually requested: the first
 // online visit after a deploy populates the cache, every visit after that
 // — online or off — serves instantly from it with a background refresh.
-const CACHE_NAME = 'reading-tracker-shell-v3';
+const CACHE_NAME = 'reading-tracker-shell-v4';
 // Everything is resolved against the worker's own scope, so this works both
 // when served from / (desktop shortcut) and from a sub-folder (phone site).
 const SCOPE = self.registration.scope;
