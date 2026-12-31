@@ -1,9 +1,8 @@
 # Builds the app from app/ and publishes it to GitHub Pages.
 #
 # - On a pull request: only checks that it lints and builds.
-# - On main: also publishes, but only once Settings → Pages → Source is set to
-#   "GitHub Actions". Until then the live site is still the built files in the
-#   repo root, and the publish job is skipped.
+# - On main: also publishes. This needs Settings → Pages → Source set to
+#   "GitHub Actions"; with any other setting the publish job is skipped.
 name: Build and publish
 
 on:
