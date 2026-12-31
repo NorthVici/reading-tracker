@@ -1,0 +1,2490 @@
+/* Nunito Sans, bundled so the app never depends on a font server. Two subsets
+   (Latin, and Latin Extended for accented names) in normal and italic; the
+   browser only fetches the ones a page needs. */
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('./assets/fonts/nunito-sans-latin-ext-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: italic;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('./assets/fonts/nunito-sans-latin-ext-italic.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: normal;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('./assets/fonts/nunito-sans-latin-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Nunito Sans';
+  font-style: italic;
+  font-weight: 300 800;
+  font-display: swap;
+  src: url('./assets/fonts/nunito-sans-latin-italic.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  --bg: #f5ebdc;
+  --bg-elevated: #ffffff;
+  --text: #232620;
+  --text-muted: #686256;
+  --border: #e3d7c4;
+  --accent: #3e6a4a;
+  --accent-hover: #32553b;
+  --accent-soft: #e3decd;
+  --success: #3f9152;
+  --warn: #b8863b;
+  --shadow: 0 1px 2px rgba(35, 30, 20, 0.04), 0 10px 24px -12px rgba(35, 30, 20, 0.18);
+  --shadow-hover: 0 6px 14px rgba(35, 30, 20, 0.08), 0 20px 40px -16px rgba(35, 30, 20, 0.24);
+  --shadow-lg: 0 4px 10px rgba(35, 30, 20, 0.08), 0 28px 56px -20px rgba(35, 30, 20, 0.26);
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 24px;
+  --on-accent: #ffffff;
+  --danger: #c0554b;
+  --on-danger: #ffffff;
+  --subtle: rgba(35, 30, 20, 0.06);
+  --toast-bg: rgba(35, 30, 20, 0.92);
+  --toast-text: #ffffff;
+  color-scheme: light;
+}
+
+/* Accent colour options — only these three swap per `data-accent` on <html>
+   (set from Settings). Dark versions are further down, after the dark theme. */
+:root[data-accent="olive"] {
+  --accent: #5a6327;
+  --accent-hover: #484f1f;
+  --accent-soft: #e6ddca;
+}
+
+:root[data-accent="teal"] {
+  --accent: #2c6862;
+  --accent-hover: #23534e;
+  --accent-soft: #e1ded0;
+}
+
+:root[data-accent="blue"] {
+  --accent: #3d5b78;
+  --accent-hover: #314960;
+  --accent-soft: #e3ddd2;
+}
+
+:root[data-accent="slate"] {
+  --accent: #47525e;
+  --accent-hover: #39424b;
+  --accent-soft: #e4dccf;
+}
+
+:root[data-accent="purple"] {
+  --accent: #674b80;
+  --accent-hover: #523c66;
+  --accent-soft: #e7dbd3;
+}
+
+:root[data-accent="pink"] {
+  --accent: #94445b;
+  --accent-hover: #763649;
+  --accent-soft: #ebdacf;
+}
+
+:root[data-accent="burgundy"] {
+  --accent: #6f2c3c;
+  --accent-hover: #592330;
+  --accent-soft: #e8d8cc;
+}
+
+:root[data-accent="red"] {
+  --accent: #913a31;
+  --accent-hover: #742e27;
+  --accent-soft: #ebd9cb;
+}
+
+:root[data-accent="orange"] {
+  --accent: #994b24;
+  --accent-hover: #7a3c1d;
+  --accent-soft: #ecdbca;
+}
+
+:root[data-accent="mustard"] {
+  --accent: #795c1b;
+  --accent-hover: #614a16;
+  --accent-soft: #e9ddc9;
+}
+
+:root[data-accent="brown"] {
+  --accent: #4a3024;
+  --accent-hover: #3b261d;
+  --accent-soft: #e4d8ca;
+}
+
+/* Dark theme — only when the user picks Dark (or "Match phone" and the phone is
+   dark) in Settings → Appearance; theme.js sets data-theme on <html>. Light stays
+   the default, so it never appears uninvited (it used to follow the OS, and the
+   user asked for that to stop). Warm near-black to keep the cream app's feel.
+   Accents are lighter tones here so they read on dark, which is why text on an
+   accent fill switches to dark (--on-accent). Text on every
+   accent and tint, light and dark, meets 4.5:1 contrast: check any new one. */
+:root[data-theme="dark"] {
+  --bg: #1b1a17;
+  --bg-elevated: #26241f;
+  --text: #ece7dc;
+  --text-muted: #a8a194;
+  --border: #3a372f;
+  --accent: #8fc09a;
+  --accent-hover: #a0c9a9;
+  --accent-soft: #2b3129;
+  --success: #7cc28a;
+  --warn: #d9a654;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px -12px rgba(0, 0, 0, 0.55);
+  --shadow-hover: 0 6px 14px rgba(0, 0, 0, 0.35), 0 20px 40px -16px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 4px 10px rgba(0, 0, 0, 0.35), 0 28px 56px -20px rgba(0, 0, 0, 0.65);
+  --on-accent: #16150f;
+  --danger: #e57f75;
+  --on-danger: #16150f;
+  --subtle: rgba(255, 255, 255, 0.07);
+  --toast-bg: rgba(236, 231, 220, 0.95);
+  --toast-text: #1b1a17;
+  color-scheme: dark;
+}
+
+:root[data-theme="dark"][data-accent="olive"] {
+  --accent: #bcc485;
+  --accent-hover: #c6cd97;
+  --accent-soft: #323226;
+}
+
+:root[data-theme="dark"][data-accent="teal"] {
+  --accent: #80c0b6;
+  --accent-hover: #93c9c1;
+  --accent-soft: #29312d;
+}
+
+:root[data-theme="dark"][data-accent="blue"] {
+  --accent: #8fb0d0;
+  --accent-hover: #a0bcd7;
+  --accent-soft: #2b2f31;
+}
+
+:root[data-theme="dark"][data-accent="slate"] {
+  --accent: #aab6c3;
+  --accent-hover: #b7c1cc;
+  --accent-soft: #2f302f;
+}
+
+:root[data-theme="dark"][data-accent="purple"] {
+  --accent: #b7a0d4;
+  --accent-hover: #c2aeda;
+  --accent-soft: #312d31;
+}
+
+:root[data-theme="dark"][data-accent="pink"] {
+  --accent: #dc92aa;
+  --accent-hover: #e1a2b7;
+  --accent-soft: #362b2c;
+}
+
+:root[data-theme="dark"][data-accent="burgundy"] {
+  --accent: #d6909c;
+  --accent-hover: #dca1ab;
+  --accent-soft: #352b2a;
+}
+
+:root[data-theme="dark"][data-accent="red"] {
+  --accent: #df8f83;
+  --accent-hover: #e4a096;
+  --accent-soft: #362a26;
+}
+
+:root[data-theme="dark"][data-accent="orange"] {
+  --accent: #e3976a;
+  --accent-hover: #e7a780;
+  --accent-soft: #372c23;
+}
+
+:root[data-theme="dark"][data-accent="mustard"] {
+  --accent: #d6b268;
+  --accent-hover: #dcbe7f;
+  --accent-soft: #352f22;
+}
+
+:root[data-theme="dark"][data-accent="brown"] {
+  --accent: #cfa98a;
+  --accent-hover: #d6b69c;
+  --accent-soft: #342e27;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Nunito Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+a {
+  color: var(--accent);
+}
+
+.app-shell {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding-bottom: 78px;
+  min-height: 100%;
+}
+
+.page-padding {
+  padding: 20px 24px 24px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-elevated);
+  box-shadow: 0 -8px 24px -12px rgba(35, 30, 20, 0.18);
+  z-index: 40;
+}
+
+.bottom-nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-around;
+  padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+}
+
+.bottom-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 6px 22px;
+  border-radius: 12px;
+  transition: color 0.15s, background 0.15s;
+}
+
+.bottom-nav-item:hover {
+  background: var(--accent-soft);
+}
+
+.bottom-nav-item.active {
+  color: var(--accent);
+}
+
+/* Floating "add a book" entry point. `right` aligns to the app-shell's own
+   1100px content column (not the raw viewport edge) so it doesn't drift off
+   into empty space on a wide desktop window — max() falls back to a flat
+   20px once the viewport is narrower than the content column. */
+.fab {
+  position: fixed;
+  right: max(20px, calc((100vw - 1100px) / 2 + 20px));
+  bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 45;
+  transition: background 0.15s, transform 0.1s, box-shadow 0.15s;
+}
+
+.fab:hover {
+  background: var(--accent-hover);
+  box-shadow: var(--shadow-hover);
+}
+
+.fab:active {
+  transform: scale(0.94);
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.page-header h1 {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+}
+
+.page-header p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: none;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.15s, box-shadow 0.15s, transform 0.05s;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: 0 8px 16px -8px var(--accent);
+}
+
+.btn:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 10px 20px -8px var(--accent-hover);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background: var(--bg-elevated);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.btn-secondary:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-danger {
+  background: var(--bg-elevated);
+  color: var(--danger);
+  box-shadow: var(--shadow);
+}
+
+.btn-danger:hover {
+  background: var(--danger);
+  color: var(--on-danger);
+  box-shadow: var(--shadow-hover);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+  align-items: center;
+}
+
+.input, .select, textarea.input {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  color: var(--text);
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* `.select` deliberately excluded — it's used bare (no explicit width) in
+   toolbars where it should size to content, and `width: 100%` there would
+   make every filter dropdown claim a full flex-row width and wrap onto its
+   own line. Inputs, by contrast, are always meant to fill their `.field`
+   wrapper, and number/date inputs in particular have a surprisingly wide
+   browser-default intrinsic width that fought the `.field-row` grid's
+   column width — this is what was overflowing the Add/Edit Book modal on
+   narrow screens. */
+.input, textarea.input {
+  width: 100%;
+  min-width: 0;
+}
+
+.input:focus, .select:focus, textarea.input:focus {
+  border-color: var(--accent);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.column {
+  min-height: 120px;
+}
+
+/* Shelves hub: a plain vertical list of rows — rounded accent-tinted icon tile,
+   bold title with a muted count underneath, arrow on the right — rather than
+   a grid of cover-thumbnail tiles. Rows float on the page background (no card
+   box of their own); the icon tile is the only filled shape. */
+.shelf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 640px;
+}
+
+.author-search {
+  margin-bottom: 8px;
+}
+
+.shelf-list-label {
+  margin: 20px 0 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.shelf-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 8px;
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.shelf-row:hover:not(:disabled),
+.shelf-row:active:not(:disabled) {
+  background: var(--bg-elevated);
+}
+
+.shelf-row:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.shelf-row-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* Series page (SeriesDetail.jsx): a tinted hero with a fanned stack of the
+   series' first covers, then a numbered list of its books. */
+.series-detail {
+  max-width: 520px;
+}
+
+.series-hero {
+  position: relative;
+  padding: 16px 18px 22px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, var(--accent-soft) 0%, var(--bg-elevated) 100%);
+  box-shadow: var(--shadow);
+}
+
+.back-row {
+  margin-bottom: 16px;
+}
+
+.round-back {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--text);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.series-fan {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 8px 0 16px;
+}
+
+.series-fan-empty {
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+.series-fan-cover {
+  width: 104px;
+  height: 156px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  box-shadow: 0 6px 16px rgba(35, 30, 20, 0.28);
+}
+
+.series-hero-title {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  line-height: 1.2;
+}
+
+.series-hero-sub {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.book-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+/* BookCard's wrapper: the row itself plus, in the TBR "drag to reorder" view,
+   a drag handle beside it. */
+.book-row-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+
+.book-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+  padding: 8px;
+  background: none;
+  border: none;
+  border-radius: var(--radius);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.book-row:hover,
+.book-row:active {
+  background: var(--bg-elevated);
+}
+
+.book-row-cover {
+  position: relative;
+  flex-shrink: 0;
+  width: 64px;
+  height: 96px;
+}
+
+.book-row-cover img,
+.book-row-nocover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  box-shadow: var(--shadow);
+}
+
+.book-row-num {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.book-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  flex: 1;
+  min-width: 0;
+}
+
+.book-row-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.book-row-author {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.book-row-meta {
+  margin-top: 2px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.book-row-stars {
+  font-size: 0.8rem;
+}
+
+/* progress-track/-fill are <div>s elsewhere; inside a row's <button> they're
+   spans, so they need an explicit block display. */
+.book-row .progress-track,
+.book-row .progress-fill {
+  display: block;
+}
+
+.book-row-status {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.book-row-status.is-read {
+  color: var(--accent);
+}
+
+/* When the tile holds a book cover (Series list) instead of an icon. */
+.shelf-row-icon:has(.shelf-row-cover) {
+  overflow: hidden;
+  background: none;
+}
+
+.shelf-row-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.shelf-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.shelf-row-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.shelf-row-count {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+
+.shelf-row-arrow {
+  flex-shrink: 0;
+  color: var(--text);
+}
+
+.book-card {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  background: var(--bg-elevated);
+  border: none;
+  border-radius: 16px;
+  padding: 14px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: box-shadow 0.15s, transform 0.1s;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+}
+
+/* TBR "TBR order" view: a small up/down pair beside each row (replaced
+   drag-to-reorder on 2026-11-09). 34x30 each keeps them compact but tappable. */
+.reorder-arrows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.reorder-btn {
+  width: 34px;
+  height: 30px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.reorder-btn:active:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.reorder-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.priority-btn {
+  width: 38px;
+  height: 38px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text-muted);
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.priority-btn:hover:not(:disabled) {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.priority-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.book-card:hover {
+  box-shadow: var(--shadow-hover);
+  transform: translateY(-2px);
+}
+
+.book-card h4 {
+  margin: 0 0 3px;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+
+.book-card .author {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  margin-bottom: 8px;
+}
+
+.tag {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.2s;
+}
+
+.progress-label {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.goal-reached {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--success);
+  font-weight: 600;
+  margin-left: 6px;
+}
+
+.chart-hint {
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  margin: 4px 2px 0;
+}
+
+.empty-hint {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-style: italic;
+  padding: 6px 2px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 15, 10, 0.45);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 16px;
+  overflow-y: auto;
+  z-index: 50;
+}
+
+.modal {
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 28px;
+  width: 100%;
+  max-width: 520px;
+  text-align: left;
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+
+/* Opt-in variant for long forms (currently just BookFormModal): the modal
+   itself gets a max-height and becomes a flex column, .modal-scroll is the
+   only part that scrolls, and .modal-actions stays pinned as a footer —
+   so Save/Cancel are always reachable without hunting through a long form
+   on a phone-height screen. */
+.modal-tall {
+  display: flex;
+  flex-direction: column;
+  max-height: min(85vh, 720px);
+  padding: 0;
+}
+
+.modal-tall h2 {
+  margin: 0;
+  padding: 26px 28px 4px;
+  flex-shrink: 0;
+}
+
+.modal-tall form {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.modal-scroll {
+  overflow-y: auto;
+  padding: 4px 28px 0;
+  flex: 1;
+  min-height: 0;
+}
+
+.modal-tall .modal-actions {
+  margin-top: 0;
+  padding: 16px 28px;
+  flex-shrink: 0;
+}
+
+/* Headline numbers as open strips divided by hairlines (no boxed cards), the
+   same look as the month calendar's Books/Pages/Pages-per-day row. */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 560px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  padding: 16px 8px;
+  text-align: center;
+}
+
+.stat-card:nth-child(odd) {
+  border-right: 1px solid var(--border);
+}
+
+.stat-card:nth-child(n + 3) {
+  border-top: 1px solid var(--border);
+}
+
+.stat-card .value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.stat-card .label {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 28px 20px;
+}
+
+.chart-card-wide {
+  grid-column: span 2;
+}
+
+/* Matches the point where a 340px minmax() track can no longer fit 2 columns
+   plus the grid gap — below it the grid is already a single column, so
+   requesting a 2-column span was measurably forcing the row (and therefore
+   this card) wider than the viewport instead of being clamped to the 1
+   column that actually exists. */
+@media (max-width: 719px) {
+  .chart-card-wide {
+    grid-column: span 1;
+  }
+}
+
+/* Charts sit directly on the page background under a small uppercase label —
+   no white box around each one. */
+.chart-card {
+  padding: 0;
+  text-align: left;
+  /* Grid items default to min-width: auto, which sizes them to their
+     content's min-content width — a wide-enough internal chart (e.g. a
+     scrollable SVG deliberately wider than the card) can pull the whole
+     grid track wider than its minmax() minimum, breaking every other card
+     in the row out to match and overflowing the page horizontally. This is
+     what actually contains it. */
+  min-width: 0;
+}
+
+.chart-card h3 {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Book detail: a tinted hero (shared look with the Series page) holding the
+   cover, status, title, rating and one-tap actions, then the rest of the
+   page flowing on the plain background — no big white card around it. */
+.book-detail {
+  max-width: 560px;
+  text-align: left;
+}
+
+.book-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.book-hero .round-back {
+  align-self: flex-start;
+}
+
+.book-hero-cover {
+  width: 128px;
+  height: 192px;
+  margin: 4px 0 16px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  box-shadow: 0 8px 20px rgba(35, 30, 20, 0.28);
+}
+
+.book-hero-cover-empty {
+  box-shadow: none;
+}
+
+.book-hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.book-hero-title {
+  margin: 10px 0 4px;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.book-hero-line {
+  margin: 2px 0 0;
+  color: var(--text-muted);
+}
+
+.book-hero-small {
+  font-size: 0.85rem;
+}
+
+.book-hero .stars-interactive {
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.book-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 3px 11px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.status-wishlist { background: #e8e4f5; color: #4a3aa7; }
+.status-to_read { background: var(--accent-soft); color: var(--text-muted); }
+.status-reading { background: #dce9e8; color: #2f6b64; }
+.status-paused { background: #f0e8d2; color: #96731f; }
+.status-read { background: #ddebd7; color: var(--success); }
+.status-dnf { background: #f0dcdc; color: #a5433a; }
+
+:root[data-theme="dark"] .status-wishlist { background: #2f2b40; color: #b9aef0; }
+:root[data-theme="dark"] .status-reading { background: #233533; color: #8fcfc6; }
+:root[data-theme="dark"] .status-paused { background: #3a3220; color: #e0bd6a; }
+:root[data-theme="dark"] .status-read { background: #26352a; color: var(--success); }
+:root[data-theme="dark"] .status-dnf { background: #3d2726; color: #ec9a91; }
+
+/* The × remove buttons inside entry lists: no box, just the glyph. */
+.log-list .priority-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: none;
+  font-size: 1.1rem;
+}
+
+.book-meta-line {
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.book-detail .progress-track {
+  margin-top: 0;
+}
+
+.book-detail .progress-label {
+  margin-top: 8px;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* Two equal columns for the fields, then a full-width button — used by the
+   progress and purchase forms inside .inline-form. */
+.panel-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 12px;
+}
+
+.panel-form .field {
+  margin-bottom: 0;
+}
+
+/* Native date inputs render taller than text/number ones — pin them all to
+   one height so side-by-side fields line up. */
+.panel-form .input {
+  box-sizing: border-box;
+  height: 44px;
+}
+
+.panel-form-wide,
+.panel-form-hint,
+.panel-form-submit {
+  grid-column: 1 / -1;
+}
+
+.panel-form-hint {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.panel-form-submit {
+  justify-content: center;
+  width: 100%;
+  margin-top: 4px;
+}
+
+.panel-form-error {
+  margin: 10px 0 0;
+  font-size: 0.85rem;
+  color: var(--danger);
+}
+
+.inline-form {
+  margin: 6px 0 10px;
+  padding: 16px;
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+}
+
+/* A .section-title that doubles as an expand/collapse toggle (BookDetail's
+   Reading history). */
+.section-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin: 24px 0 8px;
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.section-toggle-count {
+  font-weight: 600;
+}
+
+.log-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+
+.log-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 4px;
+  font-size: 0.9rem;
+}
+
+.section-title {
+  margin: 24px 0 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.accent-swatch-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+/* At phone widths, the flex row's organic wrap point depends on each colour
+   name's text width and can strand the last swatch alone on its own row
+   (e.g. "Purple" wrapping by itself). A fixed 4-column grid instead always
+   breaks evenly — 12 options make three rows of four, ordered by hue. */
+@media (max-width: 480px) {
+  .accent-swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    justify-items: center;
+    gap: 14px 4px;
+  }
+}
+
+.accent-swatch-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  font: inherit;
+  min-width: 0;
+}
+
+.accent-swatch {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+/* The swatches show the light-mode colours, so the darkest ones need a lighter
+   ring to stand out from the dark background. */
+:root[data-theme="dark"] .accent-swatch {
+  border-color: #6b6559;
+}
+
+.accent-swatch-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-align: center;
+}
+
+.stars {
+  color: var(--warn);
+  letter-spacing: 1px;
+}
+
+.stars-interactive {
+  display: flex;
+  gap: 2px;
+}
+
+.star-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--warn);
+}
+
+/* Clamps a long book description to a handful of lines so it doesn't push
+   the rest of BookDetail down the page — .link-btn below expands it. */
+.description-clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  margin-top: 4px;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.link-btn:hover {
+  color: var(--accent-hover);
+}
+
+/* Stats month calendar (MonthCalendar.jsx). Days a book was finished show its
+   cover; every other day is a muted numbered cell. The cells are portrait
+   rectangles (2:3, a book-cover shape) so a cover fits without cropping much.
+   Capped at 520px wide — on a full desktop width the 7 columns would
+   otherwise stretch each cell enormous. */
+.month-cal {
+  max-width: 520px;
+  margin-bottom: 28px;
+  padding: 16px;
+  background: var(--bg-elevated);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow);
+}
+
+.month-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 18px 8px;
+  margin-bottom: 8px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+
+.month-cal-title {
+  text-align: center;
+}
+
+.month-cal-month {
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.month-cal-year {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.month-cal-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--accent);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.month-cal-nav:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.month-cal-share {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 16px;
+}
+
+/* Month wrap-up share screen: the 9:16 story image, scaled to fit the phone. */
+.wrapup-modal {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 32px);
+}
+
+.wrapup-preview {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wrapup-preview img {
+  display: block;
+  max-width: 100%;
+  max-height: 62dvh;
+  aspect-ratio: 9 / 16;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.wrapup-loading {
+  padding: 48px 0;
+  color: var(--text-muted);
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 14px 0 18px;
+  text-align: center;
+}
+
+.stat-row > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.stat-row-value {
+  font-size: 1.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.stat-row-label {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.month-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.month-cal-weekday {
+  padding-bottom: 4px;
+  text-align: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.month-cal-day {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  min-width: 0;
+  border-radius: 8px;
+}
+
+.month-cal-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--subtle);
+}
+
+.month-cal-today {
+  color: var(--accent);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.month-cal-book {
+  padding: 0;
+  border: none;
+  background: var(--accent-soft);
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.month-cal-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.month-cal-rating,
+.month-cal-more {
+  position: absolute;
+  padding: 1px 4px;
+  border-radius: 6px;
+  background: rgba(20, 20, 20, 0.72);
+  color: #fff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.month-cal-rating {
+  right: 3px;
+  bottom: 3px;
+}
+
+.month-cal-more {
+  left: 3px;
+  top: 3px;
+}
+
+.loading, .error-box {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+
+/* Home: plain header, then "currently reading" cards (cover + details on a
+   soft accent tint, same look as the Series/Book hero cards) and the library
+   shortcuts as the same ShelfRows the Shelves page uses. */
+
+.home-page {
+  max-width: 640px;
+}
+
+.home-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.home-label {
+  margin-top: 24px;
+}
+
+.home-reading-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Home "Currently reading" — no card, sitting on the page like Stats: book row,
+   progress bar with the % at its end, an open number strip, then two actions. */
+.home-now {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.home-now-book {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+}
+
+.home-now-cover {
+  flex-shrink: 0;
+  width: 64px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  box-shadow: 0 6px 14px rgba(35, 30, 20, 0.22);
+}
+
+.home-now-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.home-now-title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.home-now-author {
+  margin-top: 2px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.home-now-page {
+  margin-top: 6px;
+  font-weight: 700;
+}
+
+.home-now-page span {
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.home-now-progress {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home-now-progress .progress-track {
+  flex: 1;
+  height: 8px;
+  margin-top: 0;
+}
+
+.home-now-progress span {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.home-now-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 12px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.home-now-strip > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.home-now-strip > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.home-now-strip strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.home-now-strip span {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.home-now-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.home-now-actions .btn:first-child {
+  flex: 1;
+  justify-content: center;
+}
+
+.home-reading-meta {
+  margin-top: 3px;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.home-reading-edit {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-reading-edit .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.round-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  color: var(--accent);
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+
+.round-icon-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.home-empty {
+  padding: 32px 20px;
+  text-align: center;
+  border-radius: var(--radius-lg);
+  background: var(--accent-soft);
+  color: var(--text-muted);
+}
+
+.home-empty p {
+  margin: 0 0 14px;
+}
+
+.error-box {
+  color: var(--danger);
+}
+
+/* Brief "it worked" pill (useToast.jsx), floating just above the bottom nav. */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: var(--shadow-lg);
+  animation: toast-in 0.18s ease-out;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+/* PageHeader (components/PageHeader.jsx): optional round back button, title
+   block, and a round search button pinned to the top-right corner. */
+.page-top {
+  position: relative;
+}
+
+.page-search {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+}
+
+.page-top:not(.has-back) .page-header-main {
+  padding-right: 52px;
+}
+
+.page-header-main {
+  min-width: 0;
+}
+
+/* Shelf list header: "N books" on the left, a compact sort picker on the right. */
+.list-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 2px 0 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.select-compact {
+  width: auto;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+}
+
+/* Year sections on the Read shelf, and the strip of year chips that jumps to them. */
+.year-jump {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.year-jump::-webkit-scrollbar {
+  display: none;
+}
+
+.year-chip {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.year-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 22px 0 8px;
+  scroll-margin-top: 12px;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.year-group:first-child .year-heading {
+  margin-top: 8px;
+}
+
+.year-count {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* Book page "…" menu: Edit / Did not finish / Delete live here so the hero
+   shows one clear primary action instead of a row of equal-weight buttons. */
+.action-menu-wrap {
+  position: relative;
+}
+
+.action-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 49;
+}
+
+.action-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 50;
+  min-width: 190px;
+  padding: 6px;
+  border-radius: var(--radius);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-lg);
+}
+
+.action-menu button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.action-menu button:hover {
+  background: var(--accent-soft);
+}
+
+.action-menu .action-menu-danger {
+  color: var(--danger);
+}
+
+/* ---- No-cover placeholder (components/CoverPlaceholder.jsx) ----
+   Colour is set inline per title; the caller's class supplies width/height. */
+.cover-ph {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: rgba(255, 255, 255, 0.92);
+  text-align: center;
+}
+
+/* spine edge down the left, like a hardback */
+.cover-ph::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 7%;
+  background: rgba(0, 0, 0, 0.18);
+  box-shadow: 1px 0 0 rgba(255, 255, 255, 0.12);
+}
+
+.cover-ph-letter {
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.cover-ph-xs .cover-ph-letter { font-size: 0.8rem; }
+.cover-ph-sm .cover-ph-letter { font-size: 1.7rem; }
+.cover-ph-md .cover-ph-letter { font-size: 2.3rem; }
+.cover-ph-lg .cover-ph-letter { font-size: 3.4rem; }
+
+.cover-ph-title,
+.cover-ph-author {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  padding: 0 12%;
+  word-break: break-word;
+}
+
+.cover-ph-title {
+  -webkit-line-clamp: 3;
+  margin-top: 8px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.cover-ph-lg .cover-ph-title {
+  -webkit-line-clamp: 4;
+  font-size: 0.8rem;
+}
+
+.cover-ph-author {
+  -webkit-line-clamp: 1;
+  margin-top: 6px;
+  font-size: 0.62rem;
+  opacity: 0.75;
+}
+
+.lookup-ph {
+  width: 40px;
+  height: 60px;
+  flex-shrink: 0;
+  border-radius: 4px;
+}
+
+/* "More details" toggle inside the Add/Edit Book form — reuses .section-toggle
+   but sits closer to the fields above it. */
+.form-more-toggle {
+  margin: 6px 0 14px;
+  padding: 6px 0;
+}
+
+/* Home: "Up next" start button, the "{year} so far" strip. BookCard rows reused
+   for Up next / Last finished. */
+.home-start-btn {
+  margin: 4px 0 0 76px;
+}
+
+.home-year {
+  padding: 4px 0 8px;
+  cursor: pointer;
+}
+
+.home-year-line {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.home-year-big {
+  color: var(--text);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+/* Home notice (empty phone library / backup overdue) */
+.home-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.home-notice > svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.home-notice strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.95rem;
+}
+
+.home-notice span {
+  display: block;
+  margin-top: 2px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+/* Stats: note about pages from unfinished books that aren't counted yet */
+.uncounted-note {
+  margin: -8px 0 20px;
+  line-height: 1.4;
+}
+
+/* Date fields in the Add/Edit Book form are stacked, not side by side: iPhone
+   Safari sizes native date inputs by their own intrinsic width and ignores the
+   grid column, so two in a row overlapped each other (reported 2026-10-16 on the
+   edit form of a read book). One per row can't overlap, and each picker gets the
+   full width. */
+.field-row-stack {
+  grid-template-columns: 1fr;
+}
+
+/* Standard iOS date-input hardening for every date field: drop the native
+   appearance so width/min-width are honoured, keep a sensible empty height
+   (iOS collapses an empty appearance:none date input to zero height). */
+input[type="date"].input {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 42px;
+}
+
+input[type="date"].input::-webkit-date-and-time-value {
+  text-align: left;
+}
+
+.field-row-stack {
+  row-gap: 0;
+}
+
+/* Live barcode scanner (BookLookupModal): the guide box marks the middle band
+   that barcodeScan.js reads most often. */
+.scan-view {
+  margin-top: 10px;
+}
+.scan-frame {
+  position: relative;
+}
+.scan-frame video {
+  display: block;
+  width: 100%;
+  border-radius: 8px;
+  background: #000;
+}
+.scan-guide {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 30%;
+  bottom: 30%;
+  border: 2px solid rgba(255, 255, 255, 0.85);
+  border-radius: 10px;
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+.scan-frame {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+/* Date fields with a Clear button (DateInput). */
+.date-clear-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-clear-row .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.date-clear-btn {
+  flex: none;
+}
+
+/* The count at the start of a list, with its Select / Pick for me buttons. */
+.list-meta-count {
+  align-items: center;
+  gap: 10px;
+  display: inline-flex;
+  white-space: nowrap;
+  flex-wrap: wrap;
+  row-gap: 8px;
+}
+
+.list-meta-count .btn {
+  white-space: nowrap;
+}
+
+/* Pop-ups opened from those buttons sit inside the count, so undo its small,
+   grey, no-wrap text. */
+.list-meta-count .modal-overlay {
+  color: var(--text);
+  white-space: normal;
+  letter-spacing: normal;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.bulk-open {
+  font-size: 0.78rem;
+}
+
+.bulk-done {
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Bulk edit (BulkEditModal). */
+.bulk-toolbar {
+  color: var(--text-muted);
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 28px 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+}
+
+.bulk-list {
+  padding-bottom: 8px;
+}
+
+.bulk-row {
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  display: flex;
+}
+
+.bulk-row.is-selected {
+  background: var(--accent-soft);
+}
+
+.bulk-check {
+  accent-color: var(--accent);
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+.bulk-cover {
+  object-fit: cover;
+  border-radius: 4px;
+  flex: none;
+  width: 32px;
+  height: 48px;
+  font-size: 0.7rem;
+}
+
+.bulk-text {
+  flex-direction: column;
+  min-width: 0;
+  display: flex;
+}
+
+.bulk-title {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 700;
+  overflow: hidden;
+}
+
+.bulk-author {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.bulk-intro,
+.bulk-hint {
+  color: var(--text-muted);
+  margin: 0 0 14px;
+  font-size: 0.85rem;
+}
+
+.bulk-hint {
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+}
+
+/* Find missing page counts: what was found. */
+.found-list {
+  max-height: 220px;
+  margin: 0 0 12px;
+  padding: 0;
+  font-size: 0.85rem;
+  list-style: none;
+  overflow-y: auto;
+}
+
+.found-list li {
+  border-bottom: 1px solid var(--border);
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  display: flex;
+}
+
+.found-list li span:last-child {
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* Stats: notes about undated books and missing page counts. */
+.data-notes p {
+  margin: 0 0 6px;
+}
+
+/* Home: Up next, when there is a series suggestion (UpNext). */
+.up-next-label {
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  display: flex;
+}
+
+.up-next-skip {
+  color: var(--text-muted);
+  font: inherit;
+  letter-spacing: 0;
+  text-transform: none;
+  cursor: pointer;
+  background: 0 0;
+  border: none;
+  padding: 4px 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.up-next-list {
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 8px;
+  display: flex;
+}
+
+.up-next-card {
+  background: var(--bg-elevated);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 10px 12px;
+  display: flex;
+}
+
+.up-next-link {
+  cursor: pointer;
+  flex: 1;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  display: flex;
+}
+
+.up-next-cover {
+  flex: none;
+  width: 44px !important;
+  height: 66px !important;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.up-next-body {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  display: flex;
+}
+
+.up-next-tag {
+  color: var(--accent);
+  background: var(--accent-soft);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 99px;
+  margin-bottom: 2px;
+  padding: 2px 7px;
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+
+.up-next-title {
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  font-weight: 800;
+  line-height: 1.2;
+  display: -webkit-box;
+  overflow: hidden;
+}
+
+.up-next-sub {
+  color: var(--text-muted);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  overflow: hidden;
+}
+
+.up-next-btn {
+  flex: none;
+  align-items: center;
+  gap: 5px;
+  display: flex;
+}
+
+/* The #N tile for a book that is not in the library. */
+.up-next-missing {
+  border: 2px dashed var(--border);
+  color: var(--text-muted);
+  border-radius: 4px;
+  flex: none;
+  justify-content: center;
+  align-items: center;
+  width: 44px;
+  height: 66px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: flex;
+}
+
+/* Pick for me (PickForMeModal). */
+.pick-filters {
+  flex-direction: column;
+  gap: 8px;
+  display: flex;
+}
+
+.pick-owned {
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  display: flex;
+}
+
+.pick-owned input {
+  accent-color: var(--accent);
+  width: 18px;
+  height: 18px;
+}
+
+.pick-count {
+  color: var(--text-muted);
+  margin: 12px 0 0;
+  font-size: 0.85rem;
+}
+
+.pick-note {
+  color: var(--text-muted);
+  margin: 8px 0 0;
+  font-size: 0.85rem;
+}
+
+.pick-result {
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  align-items: center;
+  gap: 14px;
+  margin-top: 14px;
+  padding: 12px;
+  display: flex;
+}
+
+.pick-cover {
+  flex: none;
+  width: 64px !important;
+  height: 96px !important;
+  border-radius: 4px;
+}
+
+.pick-info {
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  display: flex;
+}
+
+.pick-title {
+  cursor: pointer;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+.pick-info .up-next-sub {
+  white-space: normal;
+}
+
+.pick-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  display: flex;
+}
+
+.pick-actions .btn {
+  white-space: nowrap;
+  flex: 1 1 auto;
+  text-align: center;
+  justify-content: center;
+}
+
+.pick-actions .btn:first-child {
+  flex-basis: 100%;
+}
+
+/* Stats: the year wrap-up button. */
+.year-share {
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0 0 20px;
+  display: flex;
+}
