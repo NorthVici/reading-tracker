@@ -63,7 +63,12 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       fetch(request.url, { cache: 'no-store', credentials: 'same-origin' })
         .then((response) => {
-          caches.open(CACHE_NAME).then((cache) => cache.put(SCOPE, response.clone()));
+          // Copy it now: once the page starts reading the response it can't be
+          // cloned. Error pages aren't kept, or they'd be what opens offline.
+          if (response.ok) {
+            const copy = response.clone();
+            event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(SCOPE, copy)));
+          }
           return response;
         })
         .catch(async () => {
