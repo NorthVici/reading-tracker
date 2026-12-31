@@ -1,0 +1,74 @@
+# Builds the app from app/ and publishes it to GitHub Pages.
+#
+# - On a pull request: only checks that it lints and builds.
+# - On main: also publishes, but only once Settings → Pages → Source is set to
+#   "GitHub Actions". Until then the live site is still the built files in the
+#   repo root, and the publish job is skipped.
+name: Build and publish
+
+on:
+  push:
+    branches: [main]
+    paths: ['app/**', '.github/workflows/publish.yml']
+  pull_request:
+    paths: ['app/**', '.github/workflows/publish.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    outputs:
+      publish: ${{ steps.source.outputs.publish }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        working-directory: app
+      - run: npm run lint
+        working-directory: app
+      - run: npm run build
+        working-directory: app
+      - name: Is Pages set to publish from Actions?
+        id: source
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          type=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .build_type)
+          if [ "$type" = "workflow" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Not published. Set Settings → Pages → Source to GitHub Actions, then run this again."
+          fi
+      - uses: actions/upload-pages-artifact@v5
+        if: steps.source.outputs.publish == 'true'
+        with:
+          path: app/dist
+
+  publish:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    # Finish a publish that has started rather than cancelling it half-way.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
